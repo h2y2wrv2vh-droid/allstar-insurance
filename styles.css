@@ -61,7 +61,7 @@ h1 em { font-style: italic; color: var(--red); }
 .logo-legend { list-style: none; margin: 16px 0 0; padding: 16px 0 0; border-top: 1px solid var(--line); display: grid; gap: 8px; }
 .logo-legend li { display: flex; gap: 10px; font-size: 0.88rem; }
 .logo-legend li::before { content: "*"; color: var(--red); font-weight: 900; }
-.star-badge { position: absolute; right: -8px; top: -18px; background: var(--red); color: #fff; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; padding: 8px 12px; border-radius: 999px; transform: rotate(3deg); }
+.star-badge { position: absolute; right: 14px; top: 14px; background: var(--red); color: #fff; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; padding: 8px 12px; border-radius: 999px; transform: rotate(3deg); }
 
 /* Sections */
 section { padding: 72px 0; }
@@ -112,12 +112,13 @@ h2 { margin: 0; font-family: var(--serif); font-size: clamp(2.1rem, 4vw, 3.4rem)
 
 /* Advisor */
 .advisor-grid { display: grid; grid-template-columns: minmax(280px, 0.85fr) minmax(0, 1.15fr); gap: 56px; align-items: start; }
-.portrait { background: var(--paper-2); border: 1px solid var(--line); border-radius: 16px; min-height: 480px; display: flex; flex-direction: column; overflow: hidden; }
-.portrait-art { flex: 1; display: grid; place-items: center; color: #b8ae9f; }
-.portrait-art svg { width: 68%; max-width: 280px; }
-.portrait-note { background: var(--black); color: #fff; text-align: center; padding: 14px; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700; }
+.advisor-card { background: var(--paper-2); border: 1px solid var(--line); border-radius: 16px; min-height: 480px; display: flex; flex-direction: column; justify-content: center; padding: 44px 40px; }
+.advisor-card-kicker { font-family: var(--serif); font-size: clamp(2.6rem, 5vw, 3.6rem); line-height: 1; font-weight: 600; color: var(--red); margin: 0 0 10px; }
+.advisor-card-big { font-family: var(--serif); font-size: clamp(1.5rem, 2.6vw, 1.9rem); line-height: 1.2; margin: 0 0 22px; }
+.advisor-card-quote { margin: 0 0 26px; padding-left: 18px; border-left: 3px solid var(--red); font-family: var(--serif); font-size: 1.25rem; line-height: 1.45; }
+.advisor-card-name { font-weight: 800; letter-spacing: 0.02em; margin: 0 0 4px; }
+.advisor-card-creds { color: var(--muted); font-size: 0.92rem; line-height: 1.6; margin: 0; }
 .advisor-copy p { color: var(--muted); }
-.advisor-quote { margin: 26px 0; padding-left: 18px; border-left: 3px solid var(--red); font-family: var(--serif); font-size: 1.35rem; line-height: 1.45; color: var(--ink); }
 .checklist { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 24px; }
 .checklist li { display: flex; gap: 10px; font-size: 0.92rem; }
 .checklist li::before { content: "✓"; color: var(--red); font-weight: 900; }
@@ -125,7 +126,7 @@ h2 { margin: 0; font-family: var(--serif); font-size: clamp(2.1rem, 4vw, 3.4rem)
 /* Stat strip */
 .stat-strip { background: var(--paper); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 0; }
 .stat-strip::before { content: ""; display: block; height: 3px; background: var(--red); }
-.stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+.stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
 .stat-cell { padding: 36px 24px; text-align: center; border-left: 1px solid var(--line); }
 .stat-cell:first-child { border-left: 0; }
 .stat-big { font-family: var(--serif); font-size: clamp(1.9rem, 3.4vw, 2.7rem); line-height: 1.1; font-weight: 600; color: var(--ink); }
@@ -157,6 +158,13 @@ h2 { margin: 0; font-family: var(--serif); font-size: clamp(2.1rem, 4vw, 3.4rem)
 .detail a:hover { color: var(--red); }
 .detail span { font-weight: 700; }
 
+/* Contact page: one compact card instead of four stacked boxes */
+.contact-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 24px 28px; text-align: center; max-width: 760px; margin: 0 auto; }
+.contact-card p { color: var(--muted); margin: 0 0 6px; }
+.contact-card p:last-child { margin-bottom: 0; }
+.contact-card a { font-weight: 700; text-decoration: none; }
+.contact-card a:hover { color: var(--red); }
+
 /* Footer: light, thin rule, red stars as accent */
 .site-footer { border-top: 1px solid var(--line); background: #fff; padding: 26px 0 32px; }
 .footer-inner { width: var(--shell); margin-inline: auto; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; font-size: 0.84rem; color: var(--muted); }
@@ -171,9 +179,10 @@ h2 { margin: 0; font-family: var(--serif); font-size: clamp(2.1rem, 4vw, 3.4rem)
 }
 @media (max-width: 560px) {
   .header-inner { min-height: 72px; gap: 12px; }
+  .brand-logo { height: 56px; }
   .hero { padding: 36px 0 48px; }
   section { padding: 52px 0; }
-  .portrait { min-height: 380px; }
+  .advisor-card { min-height: 0; padding: 32px 24px; }
   .contact-panel { padding: 26px 20px; }
   .hero-actions .btn, .contact-actions .btn { width: 100%; }
   .checklist { grid-template-columns: 1fr; }
@@ -185,19 +194,14 @@ h2 { margin: 0; font-family: var(--serif); font-size: clamp(2.1rem, 4vw, 3.4rem)
 .markets-eyebrow { text-align: center; font-size: .78rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); font-weight: 700; margin-bottom: 24px; }
 .marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
 .marquee-track { display: flex; width: max-content; animation: marquee 55s linear infinite; }
-/* Logo tiles: uniform optical height, full colour */
+/* Logo tiles: one uniform display height, muted colour, full colour on hover */
 .markets .logo-tile { flex-shrink: 0; margin-right: 14px; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 22px; display: flex; align-items: center; justify-content: center; height: 78px; width: auto; overflow: visible; box-sizing: border-box; }
-.markets .logo-tile img { height: 46px; width: auto; max-width: 160px; object-fit: contain; }
-.markets .logo-tile img.logo-xl { height: 58px; }
-.markets .logo-tile img.logo-wide { height: 52px; max-width: 212px; }
-.markets .logo-tile img.logo-big { height: 64px; max-width: 250px; }
-.markets .logo-tile img.logo-bigwide { height: 39px; max-width: 270px; }
-.markets .logo-tile img.logo-md { height: 52px; max-width: 210px; }
+.markets .logo-tile img { height: 44px; width: auto; max-width: 220px; object-fit: contain; filter: grayscale(1); opacity: .8; transition: filter .25s ease, opacity .25s ease; }
+.markets .logo-tile:hover img { filter: none; opacity: 1; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; width: auto; flex-wrap: wrap; justify-content: center; } .markets .logo-tile { margin-bottom: 14px; } }
-/* Mobile: no edge fade on the logo marquee */
+/* Mobile: keep the edge fade so no logo is cut mid-glyph */
 @media (max-width: 720px) {
-  .marquee { -webkit-mask-image: none; mask-image: none; }
   /* iOS Safari stops painting <img> contents inside the sliding track.
      Promoting each logo to its own compositing layer keeps them painted. */
   .markets .logo-tile img { -webkit-transform: translateZ(0); transform: translateZ(0); }
@@ -385,7 +389,7 @@ h2 { margin: 0; font-family: var(--serif); font-size: clamp(2.1rem, 4vw, 3.4rem)
 .card-link:hover { text-decoration: none; }
 
 /* Scroll reveals (.reveal is only added by JS, so no-JS pages stay visible). */
-.reveal { opacity: 0; transform: translateY(36px); transition: opacity .9s ease, transform .9s ease; }
+.reveal { opacity: 0; transform: translateY(12px); transition: opacity .35s ease, transform .35s ease; }
 .reveal.in { opacity: 1; transform: none; }
 /* Revealed cards must still lift on hover (.reveal.in would otherwise override :hover transform). */
 .card.reveal.in:hover, .coverage-card.reveal.in:hover, .related-card.reveal.in:hover, .logo-story.reveal.in:hover { transform: translateY(-4px); box-shadow: 0 16px 36px rgba(23, 21, 18, .12); transition: transform .18s ease, box-shadow .18s ease; }
