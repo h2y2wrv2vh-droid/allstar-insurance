@@ -196,8 +196,7 @@ h2 { margin: 0; font-family: var(--serif); font-size: clamp(2.1rem, 4vw, 3.4rem)
 .marquee-track { display: flex; width: max-content; animation: marquee 55s linear infinite; }
 /* Logo tiles: one uniform display height, muted colour, full colour on hover */
 .markets .logo-tile { flex-shrink: 0; margin-right: 14px; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 22px; display: flex; align-items: center; justify-content: center; height: 78px; width: auto; overflow: visible; box-sizing: border-box; }
-.markets .logo-tile img { height: 44px; width: auto; max-width: 220px; object-fit: contain; filter: grayscale(1); opacity: .8; transition: filter .25s ease, opacity .25s ease; }
-.markets .logo-tile:hover img { filter: none; opacity: 1; }
+.markets .logo-tile img { height: 44px; width: auto; max-width: 220px; object-fit: contain; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; width: auto; flex-wrap: wrap; justify-content: center; } .markets .logo-tile { margin-bottom: 14px; } }
 /* Mobile: keep the edge fade so no logo is cut mid-glyph */
