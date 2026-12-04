@@ -1,6 +1,8 @@
 // Shared quote form for AllStar Insurance coverage pages.
 // Fills every .quote-slot on the page with the same quote form used on
 // the Contact page, pre-selecting the coverage from data-coverage.
+// The injected markup is wrapped in the site's standard section/shell
+// structure with a heading, so it lines up with the other sections.
 // Fails silently if there is no slot or the DOM is unavailable, so the
 // page's existing CTA band (which links to /contact/) stays usable.
 (function () {
@@ -42,6 +44,7 @@
   }
 
   function buildFormHtml(preselectedCoverage) {
+    var heading = preselectedCoverage ? "Get a " + preselectedCoverage + " quote" : "Get a quote";
     var coverageOptions = '<option value=""' + (preselectedCoverage ? "" : " selected") + ">Choose one</option>";
     if (preselectedCoverage && COVERAGE_OPTIONS.indexOf(preselectedCoverage) === -1) {
       coverageOptions += '<option selected>' + escapeHtml(preselectedCoverage) + "</option>";
@@ -54,6 +57,9 @@
       sourceOptions += "<option" + (index === 0 ? " selected" : "") + ">" + escapeHtml(option) + "</option>";
     });
     return (
+      '<section class="section-block"><div class="page-shell">' +
+      "<h2>" + escapeHtml(heading) + "</h2>" +
+      "<p>Fill in the form and your request is sent to AllStar Insurance by email. We will get back to you about your quote.</p>" +
       '<form class="quote-form" action="' + ACTION + '" method="POST">' +
       '<input type="hidden" name="_subject" value="' + escapeHtml(SUBJECT) + '">' +
       '<input type="hidden" name="_template" value="table">' +
@@ -86,7 +92,8 @@
       '<button class="btn" type="submit">Send quote request</button>' +
       "</form>" +
       '<p class="form-status" role="status" aria-live="polite"></p>' +
-      '<p class="form-note">Your details are sent to AllStar Insurance so we can respond to your quote request.</p>'
+      '<p class="form-note">Your details are sent to AllStar Insurance so we can respond to your quote request.</p>' +
+      "</div></section>"
     );
   }
 
