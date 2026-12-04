@@ -342,6 +342,17 @@ h2 { margin: 0; font-family: var(--serif); font-size: clamp(2.1rem, 4vw, 3.4rem)
 @media (max-width: 900px) { .grid.grid-3 { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 600px) { .grid.grid-3 { grid-template-columns: 1fr; } }
 
+/* 5b. Centered "Who this is for" sections. The intro is already centered;
+   these rules center the card group as a unit (the 4th card sits in the
+   middle column of row 2 on desktop) and the closing paragraph. Card text
+   stays left-aligned inside each card. Scoped to .audience-* so no other
+   grid on the site changes. The centering rules only apply at widths where
+   the grid has more than one column, so the 2-column and 1-column
+   breakpoints collapse exactly as before. */
+@media (min-width: 901px) { .audience-grid > .card:last-child { grid-column: 2; } }
+@media (min-width: 561px) { .audience-checklist > li:last-child { grid-column: 2; } }
+.section-block .audience-closing { max-width: 720px; margin: 24px auto 0; text-align: center; }
+
 /* 6. Split */
 .split-section { background: var(--paper-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 64px 0; }
 .split { display: grid; grid-template-columns: 1.15fr .85fr; gap: 40px; align-items: start; }
