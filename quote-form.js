@@ -44,7 +44,8 @@
   }
 
   function buildFormHtml(preselectedCoverage) {
-    var heading = preselectedCoverage ? "Get a " + preselectedCoverage + " quote" : "Get a quote";
+    var article = preselectedCoverage && /^[AEIOUaeiou]/.test(preselectedCoverage) ? "an" : "a";
+    var heading = preselectedCoverage ? "Get " + article + " " + preselectedCoverage + " quote" : "Get a quote";
     var coverageOptions = '<option value=""' + (preselectedCoverage ? "" : " selected") + ">Choose one</option>";
     if (preselectedCoverage && COVERAGE_OPTIONS.indexOf(preselectedCoverage) === -1) {
       coverageOptions += '<option selected>' + escapeHtml(preselectedCoverage) + "</option>";
