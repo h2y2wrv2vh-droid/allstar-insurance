@@ -147,12 +147,23 @@
               <option>Commercial Auto Insurance</option>
               <option>Life and Financial Services</option>
               <option>Travel Insurance</option>
+              <option>Bundle (Home + Auto)</option>
               <option>Not sure yet</option>
             </select>
           </div>
           <div class="form-row">
+            <label for="qf-source">How did you hear about us?</label>
+            <select id="qf-source" name="source">
+              <option selected>Prefer not to say</option>
+              <option>Google search</option>
+              <option>ChatGPT / AI search</option>
+              <option>Referral</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-row">
             <label for="qf-message">Details (optional)</label>
-            <textarea id="qf-message" name="message" rows="5" placeholder="Tell Dilbag what you would like covered, where you are located in Ontario, and the best way to reach you."></textarea>
+            <textarea id="qf-message" name="message" rows="5" placeholder="e.g. Renewal coming up in 60 days, 2 cars + home in Mississauga…"></textarea>
           </div>
           <button class="btn" type="submit">Send quote request</button>
         </form>
@@ -248,6 +259,7 @@
       phone: (fd.get("phone") || "").toString().trim(),
       email: (fd.get("email") || "").toString().trim(),
       coverage: (fd.get("coverage") || "").toString(),
+      source: (fd.get("source") || "").toString(),
       message: (fd.get("message") || "").toString().trim(),
       _subject: "New quote request from AllStar Insurance website",
       _template: "table",
