@@ -45,7 +45,6 @@ img { display: block; max-width: 100%; }
 .hero { padding: 56px 0 64px; }
 .hero-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.75fr); gap: 56px; align-items: start; }
 .eyebrow { display: flex; align-items: center; gap: 10px; margin: 0 0 18px; color: var(--red); font-size: 0.75rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; }
-.stars { color: var(--red); letter-spacing: 0.25em; }
 h1 { margin: 0 0 20px; font-family: var(--serif); font-size: clamp(3rem, 6.5vw, 5.4rem); line-height: 0.98; letter-spacing: -0.03em; font-weight: 600; }
 h1 em { font-style: italic; color: var(--red); }
 .lede { max-width: 580px; color: var(--muted); font-size: 1.1rem; line-height: 1.7; margin: 0; }
@@ -165,10 +164,9 @@ h2 { margin: 0; font-family: var(--serif); font-size: clamp(2.1rem, 4vw, 3.4rem)
 .contact-card a { font-weight: 700; text-decoration: none; }
 .contact-card a:hover { color: var(--red); }
 
-/* Footer: light, thin rule, red stars as accent */
+/* Footer: light, thin rule */
 .site-footer { border-top: 1px solid var(--line); background: #fff; padding: 26px 0 32px; }
 .footer-inner { width: var(--shell); margin-inline: auto; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; font-size: 0.84rem; color: var(--muted); }
-.footer-inner .stars { color: var(--red); }
 
 @media (max-width: 900px) {
   .main-nav { display: none; }
