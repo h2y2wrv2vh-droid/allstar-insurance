@@ -43,6 +43,9 @@
 
   function buildFormHtml(preselectedCoverage) {
     var coverageOptions = '<option value=""' + (preselectedCoverage ? "" : " selected") + ">Choose one</option>";
+    if (preselectedCoverage && COVERAGE_OPTIONS.indexOf(preselectedCoverage) === -1) {
+      coverageOptions += '<option selected>' + escapeHtml(preselectedCoverage) + "</option>";
+    }
     COVERAGE_OPTIONS.forEach(function (option) {
       coverageOptions += '<option' + (option === preselectedCoverage ? " selected" : "") + ">" + escapeHtml(option) + "</option>";
     });
@@ -150,7 +153,6 @@
       Array.prototype.forEach.call(slots, function (slot) {
         try {
           var coverage = slot.getAttribute("data-coverage") || "";
-          if (COVERAGE_OPTIONS.indexOf(coverage) === -1) coverage = "";
           slot.innerHTML = buildFormHtml(coverage);
           var form = slot.querySelector(".quote-form");
           var status = slot.querySelector(".form-status");
