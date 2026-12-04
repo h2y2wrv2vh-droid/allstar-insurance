@@ -328,6 +328,7 @@ h2 { margin: 0; font-family: var(--serif); font-size: clamp(2.1rem, 4vw, 3.4rem)
 .center-intro { max-width: 720px; margin: 0 auto 36px; text-align: center; }
 .center-intro h2 { font-family: var(--serif); font-size: clamp(1.8rem, 3.5vw, 2.6rem); line-height: 1.1; margin: 0 0 12px; }
 .center-intro .lead { color: var(--muted); font-size: 1.05rem; line-height: 1.7; margin: 0; }
+.center-intro .eyebrow { justify-content: center; }
 
 /* 5. Card grid */
 .grid.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
