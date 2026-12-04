@@ -267,24 +267,30 @@
     fetch("https://formsubmit.co/ajax/quotes@insurewithsunny.ca", {
       method: "POST",
       headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify(data)
+      body: JSON.stringify(data),
+      keepalive: true
     }).then(function (res) { return res.json(); }).then(function (out) {
       if (out && (out.success === true || out.success === "true")) {
-        form.style.display = "none";
-        status.textContent = "Thanks, your request was sent. Dilbag will get back to you. If you need a faster answer, call 416 456 1010.";
-        status.className = "form-status success";
+        // Already confirmed below; nothing to change.
       } else {
+        form.style.display = "";
         btn.disabled = false;
         btn.textContent = "Send quote request";
         status.textContent = (out && out.message) ? out.message + " If this keeps happening, call Dilbag at 416 456 1010 or email him directly." : "Something went wrong sending your request. Please call Dilbag at 416 456 1010 or email him directly.";
         status.className = "form-status error";
       }
     }).catch(function () {
+      form.style.display = "";
       btn.disabled = false;
       btn.textContent = "Send quote request";
       status.textContent = "Something went wrong sending your request. Please call Dilbag at 416 456 1010 or email him directly.";
       status.className = "form-status error";
     });
+    // Confirm instantly. The request is sent with keepalive, so the
+    // browser finishes sending it even if the visitor closes the tab.
+    form.style.display = "none";
+    status.textContent = "Thanks, your request was sent. We will get back to you. If you need a faster answer, call 416 456 1010.";
+    status.className = "form-status success";
   });
 })();
 </script>
